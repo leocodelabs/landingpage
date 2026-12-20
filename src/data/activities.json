@@ -20,21 +20,6 @@
   "image": "/images/activities/cv18_ner_length_distribution.png",
   "link": "https://github.com/leocodelabs/arabic-ner-pii-data-audit"
 },
-  {
-    "title": {
-      "en": "Code for everyone",
-      "ar": "البرمجة للجميع"
-    },
-    "summary": {
-      "en": "A free four-week Python and web basics track for students from underserved communities, with laptops and mentors provided.",
-      "ar": "مسار مجاني لمدة أربعة أسابيع في أساسيات بايثون والويب لطلاب من مجتمعات أقل حظًا، مع توفير أجهزة ومرشدين."
-    },
-    "date": "2026-08-15",
-    "type": { "en": "Lectures", "ar": "محاضرات" },
-    "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
-    "image": "/images/activities/code-for-everyone.svg",
-    "link": ""
-  },
 {
   "title": {
     "en": "Java & OOP Explained",
@@ -55,5 +40,50 @@
   },
   "image": "/images/activities/java-oop.jpg",
   "link": "https://youtu.be/_G78Us3BNEI"
-}
+},
+  {
+    "title": {
+      "en": "AI & Entrepreneurship at Entrepreneurship Week 2025",
+      "ar": "الذكاء الاصطناعي وريادة الأعمال في أسبوع الريادة 2025"
+    },
+    "summary": {
+      "en": "Leocode's founder and leader led a session on AI and entrepreneurship for attendees from different fields during Entrepreneurship Week 2025, organized under Nahno – Crown Prince Foundation.",
+      "ar": "قدّم مؤسس Leocode وقائدها جلسة عن الذكاء الاصطناعي وريادة الأعمال لحضور من مجالات مختلفة ضمن فعاليات أسبوع الريادة 2025، التي نُظّمت تحت مظلة نحن – مؤسسة ولي العهد."
+    },
+    "date": "2025-11-22",
+    "type": {
+      "en": "Talk",
+      "ar": "جلسة"
+    },
+    "location": {
+      "en": "Amman, Jordan",
+      "ar": "عمّان، الأردن"
+    },
+    "images": [
+      "/images/activities/ai-entrepreneurship-week-2025-group.webp",
+      "/images/activities/ai-entrepreneurship-week-2025-organizers.webp"
+    ],
+    "link": ""
+  },
+  {
+    "title": {
+      "en": "Intro to Programming, AI & Python",
+      "ar": "مقدمة عن عالم البرمجة والذكاء الاصطناعي وبايثون"
+    },
+    "summary": {
+      "en": "A remote lecture introducing the world of programming, the basics of AI, and why Python is an ideal starting point for beginners, with guidance on where to begin learning. The session received 97 applicants.",
+      "ar": "محاضرة عن بُعد قدّمت مقدمة عن عالم البرمجة وأساسيات الذكاء الاصطناعي، ولماذا تُعد بايثون نقطة بداية مثالية للمبتدئين، مع إرشادات حول من أين يبدأ التعلّم. وقد تقدّم للجلسة 97 مشاركًا."
+    },
+    "date": "2025-12-13",
+    "type": {
+      "en": "Lecture",
+      "ar": "محاضرة"
+    },
+    "location": {
+      "en": "Online",
+      "ar": "عن بُعد"
+    },
+    "image": "/images/activities/programming-ai-python-intro.webp",
+    "link": "https://www.nahno.org/project_volunteer/%D9%85%D9%82%D8%AF%D9%85%D8%A9-%D8%B9%D9%86-%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-36353"
+  }
 ]

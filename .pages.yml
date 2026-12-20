@@ -348,6 +348,12 @@ content:
         type: image
         options:
           media: activities
+      - name: images
+        label: Gallery images (optional)
+        type: image
+        list: true
+        options:
+          media: activities
       - name: link
         label: Link (optional)
         type: string

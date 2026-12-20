@@ -12,6 +12,7 @@ export type Activity = {
   type: Localized;
   location: Localized;
   image?: string;
+  images?: string[];
   link?: string;
 };
 

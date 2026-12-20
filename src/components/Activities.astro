@@ -24,27 +24,37 @@ const { activities: copy } = site;
     {
       activities.length ? (
         <div class="activities-grid">
-          {activities.map((activity) =>
-            activity.link ? (
-              <a
-                class="activity-card"
-                href={activity.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="activity-media">
-                  {activity.image ? (
-                    <img
-                      src={activity.image}
-                      alt=""
-                      width="800"
-                      height="600"
-                      loading="lazy"
-                      decoding="async"
-                    />
+          {activities.map((activity) => {
+            const gallery = activity.images?.length
+              ? activity.images
+              : activity.image
+                ? [activity.image]
+                : [];
+            const Card = activity.link ? 'a' : 'article';
+            const linkAttrs = activity.link
+              ? { href: activity.link, target: '_blank', rel: 'noopener noreferrer' }
+              : {};
+
+            return (
+              <Card class="activity-card" {...linkAttrs}>
+                <div class="activity-media" data-gallery>
+                  {gallery.length ? (
+                    gallery.map((src, index) => (
+                      <img
+                        class:list={['activity-image', { 'is-active': index === 0 }]}
+                        src={src}
+                        alt={t(activity.title, locale)}
+                        aria-hidden={index === 0 ? 'false' : 'true'}
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        data-gallery-image
+                      />
+                    ))
                   ) : (
                     <img
-                      class="activity-placeholder"
+                      class="activity-placeholder is-active"
                       src="/logo-mark.webp"
                       alt=""
                       width="512"
@@ -52,6 +62,21 @@ const { activities: copy } = site;
                       loading="lazy"
                       decoding="async"
                     />
+                  )}
+                  {!activity.link && gallery.length > 1 && (
+                    <div class="activity-thumbs">
+                      {gallery.map((src, index) => (
+                        <button
+                          type="button"
+                          class:list={['activity-thumb', { 'is-active': index === 0 }]}
+                          aria-label={`${t(activity.title, locale)} — ${index + 1}/${gallery.length}`}
+                          aria-pressed={index === 0 ? 'true' : 'false'}
+                          data-gallery-thumb
+                        >
+                          <img src={src} alt="" width="64" height="48" loading="lazy" decoding="async" />
+                        </button>
+                      ))}
+                    </div>
                   )}
                   <span class="activity-tag">{t(activity.type, locale)}</span>
                   <time class="activity-date" datetime={activity.date}>
@@ -67,47 +92,9 @@ const { activities: copy } = site;
                   <h3>{t(activity.title, locale)}</h3>
                   <p>{t(activity.summary, locale)}</p>
                 </div>
-              </a>
-            ) : (
-              <article class="activity-card">
-                <div class="activity-media">
-                  {activity.image ? (
-                    <img
-                      src={activity.image}
-                      alt=""
-                      width="800"
-                      height="600"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <img
-                      class="activity-placeholder"
-                      src="/logo-mark.webp"
-                      alt=""
-                      width="512"
-                      height="410"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  <span class="activity-tag">{t(activity.type, locale)}</span>
-                  <time class="activity-date" datetime={activity.date}>
-                    {formatDate(activity.date, locale)}
-                  </time>
-                </div>
-
-                <div class="activity-body">
-                  <p class="activity-location">
-                    <Icon name="map-pin" size={14} />
-                    {t(activity.location, locale)}
-                  </p>
-                  <h3>{t(activity.title, locale)}</h3>
-                  <p>{t(activity.summary, locale)}</p>
-                </div>
-              </article>
-            )
-          )}
+              </Card>
+            );
+          })}
         </div>
       ) : (
         <p class="empty-state">{t(copy.empty, locale)}</p>
@@ -115,3 +102,56 @@ const { activities: copy } = site;
     }
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const images = gallery.querySelectorAll<HTMLImageElement>('[data-gallery-image]');
+    const thumbs = gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+    if (images.length < 2) return;
+
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + images.length) % images.length;
+      images.forEach((image, i) => {
+        const active = i === current;
+        image.classList.toggle('is-active', active);
+        image.setAttribute('aria-hidden', String(!active));
+      });
+      thumbs.forEach((thumb, i) => {
+        thumb.classList.toggle('is-active', i === current);
+        thumb.setAttribute('aria-pressed', String(i === current));
+      });
+    };
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        show(index);
+      });
+    });
+
+    let startX = 0;
+    let startY = 0;
+    gallery.addEventListener(
+      'touchstart',
+      (event) => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    gallery.addEventListener(
+      'touchend',
+      (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          show(dx < 0 ? current + 1 : current - 1);
+        }
+      },
+      { passive: true },
+    );
+  });
+</script>
