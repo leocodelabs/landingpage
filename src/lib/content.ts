@@ -48,13 +48,19 @@ export function formatDate(date: string, locale: Locale) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-const email = (import.meta.env.PUBLIC_EMAIL ?? '').replace(/^mailto:/, '').trim();
+const trim = (value: string | undefined) => value?.trim() ?? '';
+
+const linkUrl = (key: keyof typeof site.community.links, envValue: string | undefined) => {
+  const raw = trim(site.community.links[key]?.url) || trim(envValue);
+  if (!raw) return '';
+  return key === 'email' ? `mailto:${raw.replace(/^mailto:/, '')}` : raw;
+};
 
 export const socials = {
-  github: import.meta.env.PUBLIC_GITHUB_URL?.trim() ?? '',
-  huggingface: import.meta.env.PUBLIC_HUGGINGFACE_URL?.trim() ?? '',
-  youtube: import.meta.env.PUBLIC_YOUTUBE_URL?.trim() ?? '',
-  email: email ? `mailto:${email}` : '',
-  nahno: import.meta.env.PUBLIC_NAHNO_URL?.trim() ?? '',
-  nahnoSites: import.meta.env.PUBLIC_NAHNO_SITES_URL?.trim() ?? '',
+  github: linkUrl('github', import.meta.env.PUBLIC_GITHUB_URL),
+  huggingface: linkUrl('huggingface', import.meta.env.PUBLIC_HUGGINGFACE_URL),
+  youtube: linkUrl('youtube', import.meta.env.PUBLIC_YOUTUBE_URL),
+  email: linkUrl('email', import.meta.env.PUBLIC_EMAIL),
+  nahno: trim(import.meta.env.PUBLIC_NAHNO_URL),
+  nahnoSites: linkUrl('sites', import.meta.env.PUBLIC_NAHNO_SITES_URL),
 };

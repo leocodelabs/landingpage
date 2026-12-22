@@ -249,6 +249,7 @@
     "links": {
       "github": {
         "label": "GitHub",
+        "url": "https://github.com/leocodelabs",
         "description": {
           "en": "Open-source projects and code",
           "ar": "مشاريع وأكواد مفتوحة المصدر"
@@ -256,6 +257,7 @@
       },
       "huggingface": {
         "label": "Hugging Face",
+        "url": "https://huggingface.co/leocodelabs",
         "description": {
           "en": "Models, datasets, and experiments",
           "ar": "نماذج ومجموعات بيانات وتجارب"
@@ -263,6 +265,7 @@
       },
       "youtube": {
         "label": "YouTube",
+        "url": "https://www.youtube.com/@LEO_CODEE",
         "description": {
           "en": "Lectures, demos, and workshops",
           "ar": "محاضرات وعروض وورش عمل"
@@ -270,6 +273,7 @@
       },
       "email": {
         "label": "Email",
+        "url": "leocodehq@gmail.com",
         "description": {
           "en": "Say salam or partner with us",
           "ar": "قل سلامًا أو تعاون معنا"
@@ -277,6 +281,7 @@
       },
       "sites": {
         "label": "Nahno page",
+        "url": "https://www.nahno.org/ngo/LeoCode-75567",
         "description": {
           "en": "LeoCode's page on Nahno",
           "ar": "صفحة ليوكود على منصة نَحْنُ"

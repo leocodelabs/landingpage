@@ -52,16 +52,14 @@ const visibleLinks = links.filter((link) => link.href);
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
             >
-              <span class="social-top">
-                <span class="social-icon">
-                  <Icon name={link.icon} size={20} />
-                </span>
-                <Icon name="arrow-up-right" size={18} class="social-arrow" />
+              <span class="social-icon">
+                <Icon name={link.icon} size={18} />
               </span>
-              <span>
+              <span class="social-body">
                 <span class="social-label">{item.label}</span>
                 <span class="social-description">{t(item.description, locale)}</span>
               </span>
+              <Icon name="arrow-up-right" size={16} class="social-arrow" />
               {external && <span class="sr-only">({t(site.ui.newTab, locale)})</span>}
             </a>
           );

@@ -261,6 +261,9 @@ content:
                   - name: label
                     label: Label
                     type: string
+                  - name: url
+                    label: URL
+                    type: string
                   - name: description
                     label: Description
                     component: text
@@ -270,6 +273,9 @@ content:
                 fields:
                   - name: label
                     label: Label
+                    type: string
+                  - name: url
+                    label: URL
                     type: string
                   - name: description
                     label: Description
@@ -281,6 +287,9 @@ content:
                   - name: label
                     label: Label
                     type: string
+                  - name: url
+                    label: URL
+                    type: string
                   - name: description
                     label: Description
                     component: text
@@ -291,6 +300,9 @@ content:
                   - name: label
                     label: Label
                     type: string
+                  - name: url
+                    label: Email address
+                    type: string
                   - name: description
                     label: Description
                     component: text
@@ -300,6 +312,9 @@ content:
                 fields:
                   - name: label
                     label: Label
+                    type: string
+                  - name: url
+                    label: URL
                     type: string
                   - name: description
                     label: Description
